@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Vocabulary Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- Post-it Board -->
+    <section id="board" class="board">
+      <h2>Post-it Board</h2>
+
+      <!-- Selector Buttons -->
+      <div class="selector-buttons">
+        <button id="allBtn" class="selected">All Vocabulary</button>
+        <button id="favBtn">Favorite Vocabulary</button>
+      </div>
+
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <h2 class="sidebar-title">AI Vocabulary Builder</h2>
+      
+      <!-- Search Box -->
+      <div class="search-box">
+        <input type="text" id="wordInput" placeholder="Type a word...">
+        <button id="getWordBtn">Get Details</button>
+      </div>
+
+      <!-- Word Details Box -->
+      <article id="wordDetails" class="word-details" style="display:none;"></article>
+
+      <!-- Hover Details Box -->
+      <article id="hoverDetails" class="hover-details" style="display:none;"></article>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

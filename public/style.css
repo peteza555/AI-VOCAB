@@ -1,0 +1,255 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+  background: #121212;
+  color: #e0e0e0;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 1rem;
+}
+
+/* Post-it Board */
+.board {
+  flex: 2;
+  background: #1e1e1e;
+  padding: 1rem;
+  overflow-y: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* Selector Buttons */
+.selector-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.selector-buttons button {
+  flex: 1;
+  padding: 0.5rem 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+  background: #333;
+  color: #e0e0e0;
+}
+
+.selector-buttons button.selected {
+  background: #2ed573;
+  color: #121212;
+}
+
+.selector-buttons button:hover:not(.selected) {
+  background: #444;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 1;
+  background: #1b1b1b;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+  font-weight: 700;
+  color: #2ed573;
+}
+
+/* Search bar */
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #333;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  transition: border 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #2ed573;
+  outline: none;
+}
+
+.search-box button {
+  padding: 0.6rem 1rem;
+  border: none;
+  background: #2ed573;
+  color: #121212;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.search-box button:hover {
+  background: #1ed760;
+}
+
+/* Word Details / Hover Details Boxes */
+.word-details, .hover-details {
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #1a1a1a;
+}
+
+/* Word & Word Type */
+.word-details h3, .hover-details h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #e0e0e0;
+}
+.word-type {
+  color: #2ed573;
+  font-style: italic;
+  font-weight: 600;
+  margin-left: 4px;
+  font-size: 0.95em;
+}
+
+.word-details em {
+  display: block;
+  margin-top: 0.2rem;
+  color: #a0a0a0;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.word-details p, .hover-details p {
+  margin: 0.5rem 0;
+  line-height: 1.4;
+}
+
+.word-details button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  background: #2ed573;
+  color: #121212;
+  border: none;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.word-details button:hover {
+  background: #1ed760;
+}
+
+/* Sticky note cards */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card {
+  background: #1e1e1e;
+  padding: 1rem;
+  border-radius: 12px;
+  width: 180px;
+  min-height: 150px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  border: 1px solid #2a2a2a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.03);
+  border: 1px solid #2ed573;
+  box-shadow: 0 0 12px rgba(46, 215, 115, 0.7), 
+              0 0 24px rgba(46, 215, 115, 0.4);
+}
+
+/* Card actions */
+.card-actions {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.star {
+  width: 20px;
+  height: 20px;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 
+                     68% 57%, 79% 91%, 50% 70%, 
+                     21% 91%, 32% 57%, 2% 35%, 
+                     39% 35%);
+  background: #555;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.star.filled {
+  background: #2ed573;
+  box-shadow: 0 0 6px #2ed573;
+}
+
+.x-btn {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  cursor: pointer;
+}
+.x-btn::before,
+.x-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  background: #e0e0e0;
+  transform-origin: center;
+}
+.x-btn::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.x-btn::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.x-btn:hover::before,
+.x-btn:hover::after {
+  background: #ff4757;
+  box-shadow: 0 0 6px #ff4757;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+  .board, .sidebar {
+    width: 100%;
+  }
+}
